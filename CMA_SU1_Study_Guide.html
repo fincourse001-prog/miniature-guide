@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMA Part 1 - SU1: External Financial Statements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .progress-section {
+            background: #f7fafc;
+            padding: 20px 30px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .progress-bar-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .progress-bar {
+            flex: 1;
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78, #38a169);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            font-weight: bold;
+            color: #2d3748;
+            min-width: 80px;
+        }
+        
+        .main-content {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        .sidebar {
+            width: 300px;
+            background: #f7fafc;
+            border-right: 1px solid #e2e8f0;
+            overflow-y: auto;
+            max-height: 800px;
+        }
+        
+        .nav-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #e2e8f0;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-item:hover {
+            background: #edf2f7;
+        }
+        
+        .nav-item.active {
+            background: #e6fffa;
+            border-left: 4px solid #38b2ac;
+        }
+        
+        .nav-item input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            max-height: 800px;
+        }
+        
+        .section-title {
+            color: #1e3a5f;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #38b2ac;
+        }
+        
+        .card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .card-title {
+            color: #2d3748;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .formula-box {
+            background: linear-gradient(135deg, #e6fffa 0%, #b2f5ea 100%);
+            border-left: 4px solid #38b2ac;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+        }
+        
+        .important-box {
+            background: linear-gradient(135deg, #fffaf0 0%, #feebc8 100%);
+            border-left: 4px solid #ed8936;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .exam-tip {
+            background: linear-gradient(135deg, #faf5ff 0%, #e9d8fd 100%);
+            border-left: 4px solid #805ad5;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .exam-tip::before {
+            content: "💡 EXAM TIP: ";
+            font-weight: bold;
+            color: #553c9a;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th {
+            background: #2c5282;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        tr:nth-child(even) {
+            background: #f7fafc;
+        }
+        
+        ul {
+            margin: 10px 0 10px 20px;
+        }
+        
+        li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        
+        .hide {
+            display: none;
+        }
+        
+        .btn {
+            background: #38b2ac;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #319795;
+            transform: translateY(-2px);
+        }
+        
+        .flashcard-container {
+            perspective: 1000px;
+            margin: 20px 0;
+        }
+        
+        .flashcard {
+            background: white;
+            border: 2px solid #38b2ac;
+            border-radius: 12px;
+            padding: 40px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-align: center;
+        }
+        
+        .flashcard:hover {
+            transform: scale(1.02);
+        }
+        
+        .flashcard.flipped {
+            background: #e6fffa;
+        }
+        
+        .quiz-option {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quiz-option:hover {
+            border-color: #38b2ac;
+            background: #e6fffa;
+        }
+        
+        .quiz-option.correct {
+            border-color: #48bb78;
+            background: #c6f6d5;
+        }
+        
+        .quiz-option.wrong {
+            border-color: #f56565;
+            background: #fed7d7;
+        }
+
+        .sub-nav {
+            margin-left: 30px;
+            font-size: 0.9rem;
+        }
+        
+        h3 {
+            color: #2d3748;
+            margin: 25px 0 15px 0;
+        }
+        
+        .key-term {
+            background: #bee3f8;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 CMA Part 1 - SU1</h1>
+            <p>External Financial Statements • 15% of Exam Weight</p>
+        </div>
+        
+        <div class="progress-section">
+            <div class="progress-bar-container">
+                <span>Study Progress:</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0%</span>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="nav-item active" onclick="showSection('overview')">
+                    <input type="checkbox" onchange="updateProgress(this)" onclick="event.stopPropagation()"> 📋 Overview
+                </div>
+                <div class="nav-item" onclick="showSection('unit1-1')">
+                    <input type="checkbox" onchange="updateProgress(this)" onclick="event.stopPropagation()"> 1.1 Financial Accounting Concepts
+                </div>
+                <div class="nav-item" onclick="showSection('unit1-2')">
+                    <input type="checkbox" onchange="updateProgress(this)" onclick="event.stopPropagation()"> 1.2 Balance Sheet
+                </div>
+                <div class="nav-item" onclick="showSection('unit1-3')">
+                    <input type="checkbox" onchange="updateProgress(this)" onclick="event.stopPropagation()"> 1.3 Income Statement
+                </div>
+                <div class="nav-item" onclick="showSection('unit1-4')">
+                    <input type="checkbox" onchange="updateProgress(this)" onclick="event.stopPropagation()"> 1.4 Changes in Equity
+                </div>
+                <div class="nav-item" onclick="showSection('unit1-5')">
+                    <input type="checkbox" onchange="updateProgress(this)" onclick="event.stopPropagation()"> 1.5 Cash Flows
+                </div>
+                <div class="nav-item" onclick="showSection('unit1-6')">
+                    <input type="checkbox" onchange="updateProgress(this)" onclick="event.stopPropagation()"> 1.6 Consolidation
+                </div>
+                <div class="nav-item" onclick="showSection('quiz')">
+                    <input type="checkbox" onchange="updateProgress(this)" onclick="event.stopPropagation()"> 📝 Practice Quiz
+                </div>
+                <div class="nav-item" onclick="showSection('flashcards')">
+                    <input type="checkbox" onchange="updateProgress(this)" onclick="event.stopPropagation()"> 🗂️ Flashcards
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <!-- OVERVIEW SECTION -->
+                <div id="overview" class="section">
+                    <h2 class="section-title">SU1 Overview & Study Plan</h2>
+                    
+                    <div class="card">
+                        <div class="card-title">📚 What You'll Learn</div>
+                        <p>This Study Unit covers 6 major topics (43 pages):</p>
+                        <ul>
+                            <li><strong>1.1 Concepts of Financial Accounting</strong> - Users, GAAP, management vs financial accounting</li>
+                            <li><strong>1.2 Balance Sheet</strong> - Accounting equation, elements, classifications</li>
+                            <li><strong>1.3 Income Statement</strong> - Single/multi-step, comprehensive income</li>
+                            <li><strong>1.4 Changes in Equity</strong> - Dividends, stock transactions</li>
+                            <li><strong>1.5 Statement of Cash Flows</strong> - Direct & indirect methods</li>
+                            <li><strong>1.6 Consolidation</strong> - Business combinations, goodwill</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">🎯 Exam Weight: 15%</div>
+                        <p>This is fundamental material that forms the foundation for all other financial reporting topics in CMA Part 1.</p>
+                        <div class="exam-tip">
+                            Focus on understanding the relationships between statements and how transactions affect the accounting equation. These appear frequently on the exam!
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">📖 Recommended Study Approach</div>
+                        <ol>
+                            <li>Read one subunit at a time</li>
+                            <li>Review the key formulas and equations</li>
+                            <li>Practice the quiz questions for that section</li>
+                            <li>Review flashcards daily</li>
+                            <li>Check off topics as you complete them</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">🔗 Key Relationships to Master</div>
+                        <div class="formula-box">
+                            Assets = Liabilities + Stockholders' Equity
+                        </div>
+                        <div class="formula-box">
+                            Comprehensive Income = Net Income + Other Comprehensive Income
+                        </div>
+                        <div class="formula-box">
+                            Beginning RE + Net Income - Dividends = Ending RE
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIT 1.1 -->
+                <div id="unit1-1" class="section hide">
+                    <h2 class="section-title">1.1 Concepts of Financial Accounting</h2>
+                    
+                    <div class="card">
+                        <div class="card-title">🎯 Objective of Financial Reporting</div>
+                        <p>To provide financial information <strong>useful for making decisions</strong> about providing resources to the entity.</p>
+                        <br>
+                        <p>Information includes:</p>
+                        <ul>
+                            <li>Economic resources and claims (financial position)</li>
+                            <li>Changes in resources (financial performance)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">👥 Users of Financial Statements</div>
+                        <table>
+                            <tr>
+                                <th>External Users</th>
+                                <th>Information Need</th>
+                            </tr>
+                            <tr>
+                                <td>Investors</td>
+                                <td>Buy, sell, or hold decisions</td>
+                            </tr>
+                            <tr>
+                                <td>Creditors</td>
+                                <td>Lending decisions, credit terms</td>
+                            </tr>
+                            <tr>
+                                <td>Financial Analysts</td>
+                                <td>Investment recommendations</td>
+                            </tr>
+                            <tr>
+                                <td>Stock Exchanges</td>
+                                <td>Listing decisions</td>
+                            </tr>
+                            <tr>
+                                <td>Regulatory Agencies</td>
+                                <td>Compliance, price regulation</td>
+                            </tr>
+                        </table>
+                        
+                        <div class="important-box">
+                            <strong>Internal Users:</strong> Management, employees, board of directors use statements for operations decisions
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">📋 Full Set of Financial Statements</div>
+                        <ol>
+                            <li>Statement of Financial Position (Balance Sheet)</li>
+                            <li>Income Statement</li>
+                            <li>Statement of Comprehensive Income</li>
+                            <li>Statement of Changes in Equity</li>
+                            <li>Statement of Cash Flows</li>
+                        </ol>
+                        <div class="exam-tip">
+                            Notes to financial statements are an INTEGRAL PART of the statements required by GAAP!
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">✨ Qualitative Characteristics</div>
+                        <p><strong>Fundamental:</strong> Relevance and Faithful Representation</p>
+                        <p><strong>Enhancing:</strong> Comparability, Verifiability, Timeliness, Understandability</p>
+                        <br>
+                        <div class="important-box">
+                            <strong>Going Concern Assumption:</strong> Entity continues operating indefinitely
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">⚖️ GAAP vs Management Accounting</div>
+                        <table>
+                            <tr>
+                                <th>Financial Accounting</th>
+                                <th>Management Accounting</th>
+                            </tr>
+                            <tr>
+                                <td>External users</td>
+                                <td>Internal users</td>
+                            </tr>
+                            <tr>
+                                <td>Must follow GAAP/IFRS</td>
+                                <td>No required standards</td>
+                            </tr>
+                            <tr>
+                                <td>General purpose reports</td>
+                                <td>Specific decisions</td>
+                            </tr>
+                            <tr>
+                                <td>Historical focus</td>
+                                <td>Future oriented</td>
+                            </tr>
+                        </table>
+                        <div class="exam-tip">
+                            The CMA exam uses GAAP unless IFRS is specifically mentioned!
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">📊 Accrual Basis of Accounting</div>
+                        <p>Records effects when transactions/occur, NOT when cash moves:</p>
+                        <ul>
+                            <li><strong>Revenue Recognition:</strong> Recognize in period EARNED</li>
+                            <li><strong>Matching Principle:</strong> Expenses recognized in same period as related revenue</li>
+                        </ul>
+                        <div class="important-box">
+                            <strong>Cash basis</strong> (recognize when cash moves) is NOT permitted under GAAP for financial statements!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIT 1.2 -->
+                <div id="unit1-2" class="section hide">
+                    <h2 class="section-title">1.2 Statement of Financial Position</h2>
+                    
+                    <div class="card">
+                        <div class="card-title">📐 The Accounting Equations</div>
+                        <div class="formula-box">
+                            <strong>FUND THEORY:</strong><br>
+                            Assets = Liabilities + Stockholders' Equity
+                        </div>
+                        <div class="formula-box">
+                            <strong>PROPRIETARY THEORY:</strong><br>
+                            Assets - Liabilities = Stockholders' Equity
+                        </div>
+                        <div class="exam-tip">
+                            Every transaction affects at least 2 elements - dual effect!
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">🔄 Transaction Analysis Examples</div>
+                        <table>
+                            <tr>
+                                <th>Transaction</th>
+                                <th>Assets</th>
+                                <th>=</th>
+                                <th>Liabilities</th>
+                                <th>+</th>
+                                <th>Equity</th>
+                            </tr>
+                            <tr>
+                                <td>Borrow cash from bank</td>
+                                <td>Cash ↑</td>
+                                <td>=</td>
+                                <td>Notes Payable ↑</td>
+                                <td>+</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Sell services for cash</td>
+                                <td>Cash ↑</td>
+                                <td>=</td>
+                                <td></td>
+                                <td>+</td>
+                                <td>Service Revenue ↑</td>
+                            </tr>
+                            <tr>
+                                <td>Pay supplier on account</td>
+                                <td>Cash ↓</td>
+                                <td>=</td>
+                                <td>Accounts Payable ↓</td>
+                                <td>+</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Buy inventory on account</td>
+                                <td>Inventory ↑</td>
+                                <td>=</td>
+                                <td>Accounts Payable ↑</td>
+                                <td>+</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Buy equipment with cash</td>
+                                <td>Cash ↓, Equipment ↑</td>
+                                <td>=</td>
+                                <td></td>
+                                <td>+</td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">📦 Assets Classification</div>
+                        <h3>Current Assets</h3>
+                        <p>Convert to cash/sell/use within <span class="key-term">operating cycle or 1 year</span> (whichever is longer):</p>
+                        <ul>
+                            <li>Cash and equivalents</li>
+                            <li>Trading, available-for-sale securities</li>
+                            <li>Receivables</li>
+                            <li>Inventories</li>
+                            <li>Prepaid expenses</li>
+                        </ul>
+                        
+                        <h3>Noncurrent Assets</h3>
+                        <ul>
+                            <li><strong>Investments:</strong> Held beyond 1 year, equity securities, debt securities</li>
+                            <li><strong>PPE:</strong> Land, buildings, equipment, ROU assets (net of depreciation)</li>
+                            <li><strong>Intangibles:</strong> Patents, goodwill (no physical substance)</li>
+                        </ul>
+                        <div class="important-box">
+                            Assets listed in <strong>order of liquidity</strong> (US GAAP) - most liquid first!
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">💳 Liabilities Classification</div>
+                        <h3>Current Liabilities</h3>
+                        <p>Settle within <span class="key-term">operating cycle or 1 year</span>:</p>
+                        <ul>
+                            <li>Accounts (trade) payables</li>
+                            <li>Accrued wages, salaries, taxes</li>
+                            <li>Unearned revenues</li>
+                            <li>Short-term notes</li>
+                            <li>Current portion of long-term debt</li>
+                        </ul>
+                        <div class="exam-tip">
+                            Short-term debt can be classified as noncurrent IF intent AND ability to refinance long-term exists before statements issued!
+                        </div>
+                        
+                        <h3>Noncurrent Liabilities</h3>
+                        <ul>
+                            <li>Bonds payable</li>
+                            <li>Long-term notes</li>
+                            <li>Lease liabilities</li>
+                            <li>Deferred tax liabilities</li>
+                            <li>Warranty obligations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">🏛️ Equity Components</div>
+                        <ul>
+                            <li><strong>Common/Preferred Stock:</strong> At par value</li>
+                            <li><strong>Additional Paid-in Capital (APIC):</strong> Excess over par when issued</li>
+                            <li><strong>Retained Earnings:</strong> Accumulated net income not distributed</li>
+                            <li><strong>Treasury Stock:</strong> Contra-equity (repurchased shares)</li>
+                            <li><strong>Accumulated OCI:</strong> Comprehensive income not in net income</li>
+                        </ul>
+                        <div class="important-box">
+                            Dividends can ONLY be paid out of Retained Earnings balance!
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">⚠️ Balance Sheet Limitations</div>
+                        <ol>
+                            <li><strong>Point in time:</strong> Values may change significantly shortly after</li>
+                            <li><strong>Historical cost:</strong> Not fair value for many items like PPE</li>
+                            <li><strong>Estimates required:</strong> Management judgment affects items</li>
+                            <li><strong>Omitted items:</strong> Internally developed intangibles not recorded</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- UNIT 1.3 -->
+                <div id="unit1-3" class="section hide">
+                    <h2 class="section-title">1.3 Income Statement</h2>
+                    
+                    <div class="card">
+                        <div class="card-title">🔢 The Income Equation</div>
+                        <div class="formula-box">
+                            Income (Loss) = Revenues + Gains - Expenses - Losses
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">📊 Income Statement Elements</div>
+                        <table>
+                            <tr>
+                                <th>Element</th>
+                                <th>Definition</th>
+                            </tr>
+                            <tr>
+                                <td><strong>Revenues</strong></td>
+                                <td>Inflows from delivering goods/services (ongoing operations)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gains</strong></td>
+                                <td>Increases in equity from peripheral activities (not revenues)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Expenses</strong></td>
+                                <td>Outflows to generate revenues (ongoing operations)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Losses</strong></td>
+                                <td>Decreases from peripheral activities (not expenses)</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">📋 Income Statement Formats</div>
+                        <h3>Single-Step</h3>
+                        <p>All revenues/gains - All expenses/losses = Net Income</p>
+                        <div class="formula-box">
+                            Net Income = (Revenues + Gains) - (Expenses + Losses)
+                        </div>
+                        
+                        <h3>Multi-Step (More Common)</h3>
+                        <table>
+                            <tr><td>Net Sales</td><td>$XXX</td></tr>
+                            <tr><td>Cost of Goods Sold</td><td>(XXX)</td></tr>
+                            <tr><td><strong>Gross Profit</strong></td><td>XXX</td></tr>
+                            <tr><td>Operating Expenses</td><td>(XXX)</td></tr>
+                            <tr><td><strong>Operating Income</strong></td><td>XXX</td></tr>
+                            <tr><td>+/- Non-operating items</td><td>XXX</td></tr>
+                            <tr><td><strong>Income Before Tax</strong></td><td>XXX</td></tr>
+                            <tr><td>Income Tax Expense</td><td>(XXX)</td></tr>
+                            <tr><td><strong>Net Income</strong></td><td>$XXX</td></tr>
+                        </table>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">🌍 Comprehensive Income</div>
+                        <div class="formula-box">
+                            Comprehensive Income = Net Income + Other Comprehensive Income (OCI)
+                        </div>
+                        <h3>Items Included in OCI (Not Net Income):</h3>
+                        <ul>
+                            <li><strong>Pension adjustments</strong> - Gains/losses</li>
+                            <li><strong>Unrealized gains/losses</strong> on available-for-sale debt securities</li>
+                            <li><strong>Foreign currency translation</strong> adjustments</li>
+                            <li><strong>Derivatives designated</strong> as cash flow hedges - Gains/losses</li>
+                        </ul>
+                        <div class="exam-tip">
+                            These OCI items bypass the income statement and go directly to equity. They are reported net of tax!
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">📈 Presentation Formats</div>
+                        <p><strong>Single Statement Approach:</strong> One continuous statement showing NI then OCI</p>
+                        <p><strong>Two Statement Approach:</strong> (1) Income Statement (ends at NI), (2) Separate Comprehensive Income Statement</p>
+                    </div>
+                </div>
+
+                <!-- UNIT 1.4 -->
+                <div id="unit1-4" class="section hide">
+                    <h2 class="section-title">1.4 Statement of Changes in Equity</h2>
+                    
+                    <div class="card">
+                        <div class="card-title">🔄 Equity Transactions</div>
+                        <p>Changes in equity come from:</p>
+                        <ul>
+                            <li>Net income or loss</li>
+                            <li>Contributions from owners (stock issuance)</li>
+                            <li>Distributions to owners (dividends)</li>
+                            <li>Changes in ownership interests</li>
+                            <li>Treasury stock transactions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">💰 Types of Dividends</div>
+                        <table>
+                            <tr>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Effect</th>
+                            </tr>
+                            <tr>
+                                <td><strong>Cash Dividend</strong></td>
+                                <td>Payment in cash to shareholders</td>
+                                <td>↓ Cash, ↓ Retained Earnings</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Property Dividend</strong></td>
+                                <td>Distribution of noncash assets</td>
+                                <td>↓ Assets, ↓ Retained Earnings</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Stock Dividend</strong></td>
+                                <td>Additional shares issued</td>
+                                <td>RE → APIC + Common Stock</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Liquidating</strong></td>
+                                <td>Return of contributed capital</td>
+                                <td>↓ Cash, ↓ APIC (not RE)</td>
+                            </tr>
+                        </table>
+                        <div class="exam-tip">
+                            All dividends reduce equity, but only cash/property reduce total assets!
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">📊 Stock Dividends</div>
+                        <h3>Small Stock Dividend (&lt;20-25%)</h3>
+                        <ul>
+                            <li>Record at <strong>FAIR VALUE</strong></li>
+                            <li>Dr. Retained Earnings</li>
+                            <li>Cr. Common Stock (at par)</li>
+                            <li>Cr. APIC (plug)</li>
+                        </ul>
+                        
+                        <h3>Large Stock Dividend (≥25%)</h3>
+                        <ul>
+                            <li>Record at <strong>PAR VALUE</strong> only</li>
+                            <li>Reason: Not expected to affect market price significantly</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">✂️ Stock Splits vs Stock Dividends</div>
+                        <table>
+                            <tr>
+                                <th>Stock Split</th>
+                                <th>Stock Dividend</th>
+                            </tr>
+                            <tr>
+                                <td>Par value changes</td>
+                                <td>Par value unchanged</td>
+                            </tr>
+                            <tr>
+                                <td>No journal entry</td>
+                                <td>Journal entry required</td>
+                            </tr>
+                            <tr>
+                                <td>Shares increase, par decreases (reverse split opposite)</td>
+                                <td>RE transferred to equity accounts</td>
+                            </tr>
+                            <tr>
+                                <td>Goal: Lower market price per share</td>
+                                <td>Goal: Share profits without cash outflow</td>
+                            </tr>
+                        </table>
+                        <div class="exam-tip">
+                            2-for-1 split: 100 shares @ $10 par → 200 shares @ $5 par (no entry)
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">🚫 Restrictions on Retained Earnings</div>
+                        <p><strong>Appropriations:</strong> Board restricts RE for specific purposes:</p>
+                        <ul>
+                            <li>Plant expansion</li>
+                            <li>Debt retirement</li>
+                            <li>Legal requirements</li>
+                        </ul>
+                        <div class="important-box">
+                            Appropriations only DISCLOSE restrictions - they do NOT set aside cash!
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">🔄 Quasi-Reorganization</div>
+                        <p>Process to eliminate deficit in Retained Earnings:</p>
+                        <ol>
+                            <li>Revalue assets to fair value</li>
+                            <li>Write down assets to eliminate deficit</li>
+                            <li>Restate RE to zero</li>
+                            <li>Disclose in notes for 10 years</li>
+                        </ol>
+                        <div class="exam-tip">
+                            Like a "fresh start" without legal reorganization. Rarely used today.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIT 1.5 -->
+                <div id="unit1-5" class="section hide">
+                    <h2 class="section-title">1.5 Statement of Cash Flows</h2>
+                    
+                    <div class="card">
+                        <div class="card-title">📊 Three Sections</div>
+                        <table>
+                            <tr>
+                                <th>Section</th>
+                                <th>Activities</th>
+                            </tr>
+                            <tr>
+                                <td><strong style="color:#805ad5;">Operating</strong></td>
+                                <td>Principal revenue-producing activities</td>
+                            </tr>
+                            <tr>
+                                <td><strong style="color:#38a169;">Investing</strong></td>
+                                <td>Acquiring/disposing long-term assets & investments (not cash equivalents)</td>
+                            </tr>
+                            <tr>
+                                <td><strong style="color:#dd6b20;">Financing</strong></td>
+                                <td>Changes in long-term liabilities and equity</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">🔄 Operating Activities Methods</div>
+                        <h3>Direct Method</h3>
+                        <ul>
+                            <li>Shows major classes of cash receipts/payments</li>
+                            <li>Cash received from customers</li>
+                            <li>Cash paid to suppliers, employees, interest, taxes</li>
+                            <li>Preferred by FASB but rarely used</li>
+                        </ul>
+                        
+                        <h3>Indirect Method</h3>
+                        <ul>
+                            <li>Starts with Net Income</li>
+                            <li>Adjusts for non-cash items and changes in working capital</li>
+                            <li>Most commonly used</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">➕ Indirect Method Adjustments</div>
+                        <h3>ADD to Net Income:</h3>
+                        <ul>
+                            <li>Depreciation expense</li>
+                            <li>Amortization expense</li>
+                            <li>Losses on sale of assets</li>
+                            <li>Decreases in current assets</li>
+                            <li>Increases in current liabilities</li>
+                        </ul>
+                        
+                        <h3>SUBTRACT from Net Income:</h3>
+                        <ul>
+                            <li>Gains on sale of assets</li>
+                            <li>Increases in current assets</li>
+                            <li>Decreases in current liabilities</li>
+                        </ul>
+                        
+                        <div class="exam-tip">
+                            Depreciation is ADDED because it reduced NI but didn't use cash!
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">💼 Operating Activities Examples</div>
+                        <table>
+                            <tr>
+                                <th>Cash Inflows</th>
+                                <th>Cash Outflows</th>
+                            </tr>
+                            <tr>
+                                <td>From customers (sales)</td>
+                                <td>To suppliers (inventory)</td>
+                            </tr>
+                            <tr>
+                                <td>From dividends/interest received</td>
+                                <td>To employees (salaries)</td>
+                            </tr>
+                            <tr>
+                                <td>From other revenue</td>
+                                <td>For operating expenses</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>For interest paid</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>For income taxes</td>
+                            </tr>
+                        </table>
+                        <div class="exam-tip">
+                            Interest received AND paid are BOTH operating under US GAAP (IFRS allows flexibility)
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">🏭 Investing Activities</div>
+                        <table>
+                            <tr>
+                                <th>Cash Inflows</th>
+                                <th>Cash Outflows</th>
+                            </tr>
+                            <tr>
+                                <td>Sale of PPE</td>
+                                <td>Purchase of PPE</td>
+                            </tr>
+                            <tr>
+                                <td>Sale of investment securities</td>
+                                <td>Purchase of investment securities</td>
+                            </tr>
+                            <tr>
+                                <td>Collections on loans</td>
+                                <td>Loans to others</td>
+                            </tr>
+                        </table>
+                        <div class="important-box">
+                            <strong>Proceeds</strong> from sale = Cash inflow amount (not gain/loss!)
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">💳 Financing Activities</div>
+                        <table>
+                            <tr>
+                                <th>Cash Inflows</th>
+                                <th>Cash Outflows</th>
+                            </tr>
+                            <tr>
+                                <td>Issuance of stock</td>
+                                <td>Dividend payments</td>
+                            </tr>
+                            <tr>
+                                <td>Borrowing (bonds/notes)</td>
+                                <td>Repayment of debt principal</td>
+                            </tr>
+                        </table>
+                        
+                        <div class="exam-tip">
+                            Stock dividends, stock splits = NO CASH EFFECT (disclosed in notes)
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">📜 Noncash Investing & Financing</div>
+                        <p>Reported in supplemental schedule:</p>
+                        <ul>
+                            <li>Acquisition of assets by issuing stock/debt</li>
+                            <li>Conversion of debt to equity</li>
+                            <li>Exchange of assets</li>
+                            <li>Refinancing</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">💎 Cash Flow Calculation Example</div>
+                        <div class="formula-box">
+                            Cash received from customers = Sales<br>
+                            + Decrease in Accounts Receivable<br>
+                            - Increase in Accounts Receivable<br>
+                            + Write-offs recovered<br>
+                            - Discounts given
+                        </div>
+                        <div class="formula-box">
+                            Cash paid to suppliers = COGS<br>
+                            + Increase in Inventory<br>
+                            - Decrease in Inventory<br>
+                            + Decrease in Accounts Payable<br>
+                            - Increase in Accounts Payable
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIT 1.6 -->
+                <div id="unit1-6" class="section hide">
+                    <h2 class="section-title">1.6 Consolidation Accounting</h2>
+                    
+                    <div class="card">
+                        <div class="card-title">🤝 Business Combinations</div>
+                        <p>When one entity <strong>obtains control</strong> of another:</p>
+                        <ul>
+                            <li><strong>Control:</strong> Ability to direct management and policies</li>
+                            <li>Usually >50% voting ownership</li>
+                            <li>Consolidated statements show as <strong>single economic entity</strong></li>
+                        </ul>
+                        <div class="important-box">
+                            Substance over form: Even legally separate, controlled entities report as one unit
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">🏛️ Consolidation Models</div>
+                        <table>
+                            <tr>
+                                <th>VOE Model</th>
+                                <th>VIE Model</th>
+                            </tr>
+                            <tr>
+                                <td>Voting Interest Entity</td>
+                                <td>Variable Interest Entity</td>
+                            </tr>
+                            <tr>
+                                <td>Control via >50% voting ownership</td>
+                                <td>Control via POWER to direct activities</td>
+                            </tr>
+                            <tr>
+                                <td>Traditional ownership structure</td>
+                                <td>Contract-based control</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>Absorbs losses/benefits</td>
+                            </tr>
+                        </table>
+                        <div class="exam-tip">
+                            VIEs are common in special purpose entities (SPEs)!
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">📊 Acquisition Method</div>
+                        <ol>
+                            <li><strong>Identify acquirer</strong> (usually majority owner)</li>
+                            <li><strong>Determine acquisition date</strong></li>
+                            <li><strong>Recognize assets/liabilities at fair value:</strong>
+                                <ul>
+                                    <li>Identifiable assets acquired</li>
+                                    <li>Liabilities assumed</li>
+                                    <li>Noncontrolling interest</li>
+                                </ul>
+                            </li>
+                            <li><strong>Recognize goodwill or gain from bargain purchase</strong></li>
+                        </ol>
+                        <div class="important-box">
+                            ALL assets and liabilities recorded at 100% of fair value on acquisition date!
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">💰 Goodwill Calculation</div>
+                        <div class="formula-box">
+                            Goodwill = Consideration Transferred - Fair Value of Net Identifiable Assets
+                        </div>
+                        <div class="formula-box">
+                            Bargain Purchase = If FV of net assets > consideration (recognize as gain!)
+                        </div>
+                        <div class="exam-tip">
+                            Goodwill is NOT amortized! It's tested for impairment. (Old rules allowed amortization)
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">👥 Noncontrolling Interest (NCI)</div>
+                        <p>Portion of subsidiary NOT owned by parent:</p>
+                        <ul>
+                            <li>Reported in equity section of consolidated balance sheet</li>
+                            <li>NCI's share of subsidiary net income deducted from consolidated NI</li>
+                            <li>NCI = Subsidiary equity × NCI percentage</li>
+                        </ul>
+                        <div class="exam-tip">
+                            CMA does NOT require calculating NCI - just understand concept!
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">🔄 Intraentity Eliminations</div>
+                        <p>Consolidated statements must eliminate effects of transactions between parent and subsidiary:</p>
+                        
+                        <h3>Reciprocal Balances</h3>
+                        <ul>
+                            <li>Intercompany receivables/payables eliminated 100%</li>
+                            <li>Regardless of ownership percentage</li>
+                        </ul>
+                        
+                        <h3>Inventory Transactions</h3>
+                        <ul>
+                            <li>Gross profit on intercompany sales eliminated</li>
+                            <li>Only recognize profit when sold to outsiders</li>
+                            <li>Unrealized profit in ending inventory eliminated</li>
+                        </ul>
+                        
+                        <h3>Noncurrent Asset Transfers</h3>
+                        <ul>
+                            <li>Gain/loss on sale eliminated</li>
+                            <li>Asset reported at original book value</li>
+                            <li>Depreciation adjusted to original basis</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">📦 Three Consolidation Methods</div>
+                        <table>
+                            <tr>
+                                <th>Method</th>
+                                <th>Ownership</th>
+                                <th>Use</th>
+                            </tr>
+                            <tr>
+                                <td><strong>Full Consolidation</strong></td>
+                                <td>>50% control</td>
+                                <td>Subsidiaries - one economic entity</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Equity Method</strong></td>
+                                <td>20-50% (significant influence)</td>
+                                <td>Investments reported as single line item</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Proportionate</strong></td>
+                                <td>Joint control</td>
+                                <td>Joint ventures - each party reports their share</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- QUIZ SECTION -->
+                <div id="quiz" class="section hide">
+                    <h2 class="section-title">📝 Practice Quiz</h2>
+                    
+                    <div class="card">
+                        <div class="card-title">Question 1</div>
+                        <p>Which financial statement shows the financial position at a specific point in time?</p>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'C', 'q1')">A) Income Statement</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'C', 'q1')">B) Statement of Cash Flows</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'C', 'q1')">C) Statement of Financial Position (Balance Sheet)</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'C', 'q1')">D) Statement of Changes in Equity</div>
+                        <div id="q1-explanation" class="hide" style="margin-top:15px; padding:15px; background:#e6fffa; border-radius:8px;">
+                            <strong>Correct!</strong> The Balance Sheet shows financial position AT A POINT IN TIME. Income statement shows over a period of time.
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">Question 2</div>
+                        <p>Under the indirect method of preparing the statement of cash flows, depreciation expense is:</p>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'B', 'q2')">A) Subtracted from net income</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'B', 'q2')">B) Added to net income</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'B', 'q2')">C) Ignored</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'B', 'q2')">D) Reported as financing activity</div>
+                        <div id="q2-explanation" class="hide" style="margin-top:15px; padding:15px; background:#e6fffa; border-radius:8px;">
+                            <strong>Correct!</strong> Depreciation reduced net income but did NOT use cash. Add it back!
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">Question 3</div>
+                        <p>When a company issues common stock for cash, this is classified as:</p>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'C', 'q3')">A) Operating activity</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'C', 'q3')">B) Investing activity</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'C', 'q3')">C) Financing activity</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'C', 'q3')">D) Noncash activity</div>
+                        <div id="q3-explanation" class="hide" style="margin-top:15px; padding:15px; background:#e6fffa; border-radius:8px;">
+                            <strong>Correct!</strong> Issuing stock is a financing activity - it changes equity and brings in cash.
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">Question 4</div>
+                        <p>Comprehensive income equals:</p>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'B', 'q4')">A) Net income only</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'B', 'q4')">B) Net income plus other comprehensive income</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'B', 'q4')">C) Operating income plus non-operating income</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'B', 'q4')">D) Gross profit minus expenses</div>
+                        <div id="q4-explanation" class="hide" style="margin-top:15px; padding:15px; background:#e6fffa; border-radius:8px;">
+                            <strong>Correct!</strong> Comprehensive income includes both net income AND items that bypass the income statement (OCI).
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">Question 5</div>
+                        <p>Under the proprietary theory, equity is calculated as:</p>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'C', 'q5')">A) Liabilities minus Assets</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'C', 'q5')">B) Assets plus Liabilities</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'C', 'q5')">C) Assets minus Liabilities</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'C', 'q5')">D) Assets divided by Liabilities</div>
+                        <div id="q5-explanation" class="hide" style="margin-top:15px; padding:15px; background:#e6fffa; border-radius:8px;">
+                            <strong>Correct!</strong> Proprietary theory: Assets - Liabilities = Stockholders' Equity (what's left for owners)
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">Question 6</div>
+                        <p>Which of the following is NOT classified as an operating activity in the statement of cash flows?</p>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'D', 'q6')">A) Cash received from customers</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'D', 'q6')">B) Interest paid</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'D', 'q6')">C) Income taxes paid</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'D', 'q6')">D) Purchase of equipment</div>
+                        <div id="q6-explanation" class="hide" style="margin-top:15px; padding:15px; background:#e6fffa; border-radius:8px;">
+                            <strong>Correct!</strong> Purchase of equipment is an INVESTING activity, not operating. All others (under US GAAP) are operating.
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">Question 7</div>
+                        <p>When a parent owns 80% of a subsidiary, the remaining 20% is called:</p>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'B', 'q7')">A) Minority interest</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'B', 'q7')">B) Noncontrolling interest (NCI)</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'B', 'q7')">C) Controlling interest</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'B', 'q7')">D) Equity interest</div>
+                        <div id="q7-explanation" class="hide" style="margin-top:15px; padding:15px; background:#e6fffa; border-radius:8px;">
+                            <strong>Correct!</strong> The 20% NOT owned by parent is Noncontrolling Interest (NCI). Reported in consolidated equity.
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">Question 8</div>
+                        <p>Goodwill in a business combination is calculated as:</p>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'A', 'q8')">A) Consideration transferred minus fair value of net identifiable assets</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'A', 'q8')">B) Fair value of net assets minus consideration transferred</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'A', 'q8')">C) Book value of assets minus liabilities</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'A', 'q8')">D) Fair value of consideration transferred only</div>
+                        <div id="q8-explanation" class="hide" style="margin-top:15px; padding:15px; background:#e6fffa; border-radius:8px;">
+                            <strong>Correct!</strong> Goodwill = Purchase Price minus Fair Value of Net Assets. If negative, it's a bargain purchase gain.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FLASHCARDS SECTION -->
+                <div id="flashcards" class="section hide">
+                    <h2 class="section-title">🗂️ Flashcards</h2>
+                    
+                    <div class="card">
+                        <div class="flashcard-container">
+                            <div class="flashcard" id="flashcard" onclick="flipCard()">
+                                <div id="flashcard-front">
+                                    <h3>Click to Reveal</h3>
+                                    <p id="fc-term" style="font-size: 1.3rem; color: #2c5282; font-weight: 600;">Loading...</p>
+                                </div>
+                                <div id="flashcard-back" class="hide">
+                                    <p id="fc-definition" style="font-size: 1.1rem; color: #2d3748;"></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 20px;">
+                            <button class="btn" onclick="prevCard()">← Previous</button>
+                            <span id="card-counter" style="margin: 0 20px; font-weight: bold;">1 / 20</span>
+                            <button class="btn" onclick="nextCard()">Next →</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">Flashcard List</div>
+                        <div style="max-height: 300px; overflow-y: auto;">
+                            <table style="font-size: 0.95rem;">
+                                <tr><th>#</th><th>Term</th><th>Category</th></tr>
+                                <tr><td>1</td><td>Accounting Equation (Fund Theory)</td><td>Formula</td></tr>
+                                <tr><td>2</td><td>Accrual Basis</td><td>Concept</td></tr>
+                                <tr><td>3</td><td>Current Assets</td><td>Definition</td></tr>
+                                <tr><td>4</td><td>Current Liabilities</td><td>Definition</td></tr>
+                                <tr><td>5</td><td>Additional Paid-in Capital</td><td>Equity</td></tr>
+                                <tr><td>6</td><td>Treasury Stock</td><td>Equity</td></tr>
+                                <tr><td>7</td><td>Single-Step Income Statement</td><td>Format</td></tr>
+                                <tr><td>8</td><td>Multi-Step Income Statement</td><td>Format</td></tr>
+                                <tr><td>9</td><td>Comprehensive Income</td><td>Formula</td></tr>
+                                <tr><td>10</td><td>OCI Items</td><td>List</td></tr>
+                                <tr><td>11</td><td>Small Stock Dividend</td><td>Rule</td></tr>
+                                <tr><td>12</td><td>Large Stock Dividend</td><td>Rule</td></tr>
+                                <tr><td>13</td><td>Operating Activities</td><td>Cash Flow</td></tr>
+                                <tr><td>14</td><td>Investing Activities</td><td>Cash Flow</td></tr>
+                                <tr><td>15</td><td>Financing Activities</td><td>Cash Flow</td></tr>
+                                <tr><td>16</td><td>Indirect Method Adjustments</td><td>Cash Flow</td></tr>
+                                <tr><td>17</td><td>Going Concern Assumption</td><td>Concept</td></tr>
+                                <tr><td>18</td><td>Goodwill Formula</td><td>Formula</td></tr>
+                                <tr><td>19</td><td>VOE vs VIE</td><td>Consolidation</td></tr>
+                                <tr><td>20</td><td>Intraentity Eliminations</td><td>Consolidation</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Flashcard Data
+        const flashcards = [
+            { term: "Accounting Equation (Fund Theory)", def: "Assets = Liabilities + Stockholders' Equity\n\nShows resources owned by entity and claims to those resources." },
+            { term: "Accrual Basis", def: "Records transactions WHEN THEY OCCUR (not when cash moves).\n\nRevenue recognized when EARNED.\nExpenses recognized when INCURRED (matching principle)." },
+            { term: "Current Assets", def: "Expected to convert to cash, sell, or use within operating cycle or 1 year (whichever longer).\n\nExamples: Cash, receivables, inventory, prepaid expenses." },
+            { term: "Current Liabilities", def: "Expected to settle within operating cycle or 1 year.\n\nExamples: Accounts payable, short-term debt, accrued expenses.\n\nNOTE: Can be classified noncurrent if intent AND ability to refinance exists before statements issued!" },
+            { term: "Additional Paid-in Capital (APIC)", def: "Amount received IN EXCESS OF PAR VALUE when stock was issued.\n\nCommon Stock (par) + APIC = Total proceeds from stock issuance" },
+            { term: "Treasury Stock", def: "Company's own stock that has been repurchased.\n\n- Contra-equity account (reduces equity)\n- Recorded at COST (not par)\n- No voting/dividend rights while held" },
+            { term: "Single-Step Income Statement", def: "Revenues + Gains - Expenses - Losses = Net Income\n\nSimple format - groups all revenues and all expenses together." },
+            { term: "Multi-Step Income Statement", def: "Shows intermediate subtotals:\n\nSales - COGS = Gross Profit\nGross Profit - Operating Expenses = Operating Income\nOperating Income +/- Non-operating = Income Before Tax\nIncome Before Tax - Taxes = Net Income" },
+            { term: "Comprehensive Income", def: "Comprehensive Income = Net Income + Other Comprehensive Income (OCI)\n\nIncludes ALL changes in equity except from owner investments/distributions." },
+            { term: "OCI Items (4)", def: "Items bypassing the income statement:\n\n1. Pension gains/losses\n2. Unrealized AFS debt security gains/losses\n3. Foreign currency translation adjustments\n4. Cash flow hedge gains/losses\n\nReported NET OF TAX" },
+            { term: "Small Stock Dividend (<20-25%)", def: "Record at FAIR VALUE\n\nDr. Retained Earnings (shares × market price)\n    Cr. Common Stock (shares × par)\n    Cr. APIC (remainder)" },
+            { term: "Large Stock Dividend (≥25%)", def: "Record at PAR VALUE only\n\nDr. Retained Earnings (shares × par)\n    Cr. Common Stock (shares × par)\n\nReason: Not expected to significantly affect market price." },
+            { term: "Operating Activities", def: "Principal revenue-producing activities.\n\nExamples:\n• Cash from customers\n• Cash paid to suppliers/employees\n• Interest received/paid (US GAAP)\n• Income taxes paid" },
+            { term: "Investing Activities", def: "Acquiring/disposing long-term assets and investments.\n\nExamples:\n• Purchase/sale of PPE\n• Purchase/sale of investment securities\n• Loans made/collections" },
+            { term: "Financing Activities", def: "Changes in long-term liabilities and equity.\n\nExamples:\n• Issuing stock (inflow)\n• Paying dividends (outflow)\n• Borrowing debt (inflow)\n• Repaying debt principal (outflow)" },
+            { term: "Indirect Method Adjustments", def: "ADD to Net Income:\n• Depreciation/amortization\n• Losses on asset sales\n• Decreases in current assets\n• Increases in current liabilities\n\nSUBTRACT from Net Income:\n• Gains on asset sales\n• Increases in current assets\n• Decreases in current liabilities" },
+            { term: "Going Concern Assumption", def: "Entity is assumed to continue operating indefinitely.\n\n- Will not liquidate in near future\n- Basis for valuing assets at historical cost\n- If NOT going concern, must disclose" },
+            { term: "Goodwill Formula", def: "Goodwill = Consideration Transferred - Fair Value of Net Identifiable Assets\n\nIf NEGATIVE: Gain from Bargain Purchase\n\nNot amortized! Tested for impairment." },
+            { term: "VOE vs VIE", def: "VOE (Voting Interest Entity): Control via >50% voting ownership\n\nVIE (Variable Interest Entity): Control via POWER to direct activities even without majority voting interest. Contract-based." },
+            { term: "Intraentity Eliminations", def: "Remove effects of transactions between parent and subsidiary:\n\n• Reciprocal balances (receivables/payables)\n• Intercompany inventory profits\n• Intercompany asset sale gains/losses\n• Intercompany debt\n• Reciprocal dividends" }
+        ];
+
+        let currentCard = 0;
+        
+        function flipCard() {
+            const front = document.getElementById('flashcard-front');
+            const back = document.getElementById('flashcard-back');
+            const card = document.getElementById('flashcard');
+            
+            if (back.classList.contains('hide')) {
+                front.classList.add('hide');
+                back.classList.remove('hide');
+                card.classList.add('flipped');
+            } else {
+                back.classList.add('hide');
+                front.classList.remove('hide');
+                card.classList.remove('flipped');
+            }
+        }
+        
+        function showCard(index) {
+            currentCard = index;
+            const card = flashcards[index];
+            document.getElementById('fc-term').textContent = card.term;
+            document.getElementById('fc-definition').textContent = card.def;
+            document.getElementById('card-counter').textContent = `${index + 1} / ${flashcards.length}`;
+            
+            // Reset to front
+            document.getElementById('flashcard-front').classList.remove('hide');
+            document.getElementById('flashcard-back').classList.add('hide');
+            document.getElementById('flashcard').classList.remove('flipped');
+        }
+        
+        function nextCard() {
+            currentCard = (currentCard + 1) % flashcards.length;
+            showCard(currentCard);
+        }
+        
+        function prevCard() {
+            currentCard = (currentCard - 1 + flashcards.length) % flashcards.length;
+            showCard(currentCard);
+        }
+        
+        // Initialize flashcards
+        showCard(0);
+        
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hide'));
+            // Show selected
+            document.getElementById(sectionId).classList.remove('hide');
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+        
+        // Progress tracking
+        function updateProgress(checkbox) {
+            const checkboxes = document.querySelectorAll('.nav-item input[type="checkbox"]');
+            const checked = Array.from(checkboxes).filter(c => c.checked).length;
+            const total = checkboxes.length;
+            const percent = Math.round((checked / total) * 100);
+            
+            document.getElementById('progressFill').style.width = percent + '%';
+            document.getElementById('progressText').textContent = percent + '%';
+            
+            // Save to localStorage
+            localStorage.setItem('cma_su1_progress', JSON.stringify({
+                checked: Array.from(checkboxes).map(c => c.checked)
+            }));
+        }
+        
+        // Load progress
+        window.onload = function() {
+            const saved = localStorage.getItem('cma_su1_progress');
+            if (saved) {
+                const data = JSON.parse(saved);
+                const checkboxes = document.querySelectorAll('.nav-item input[type="checkbox"]');
+                data.checked.forEach((checked, i) => {
+                    if (checkboxes[i]) checkboxes[i].checked = checked;
+                });
+                // Update progress display
+                const percent = Math.round((data.checked.filter(c => c).length / checkboxes.length) * 100);
+                document.getElementById('progressFill').style.width = percent + '%';
+                document.getElementById('progressText').textContent = percent + '%';
+            }
+        };
+        
+        // Quiz functionality
+        function checkAnswer(element, correct, qId) {
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            const explanation = document.getElementById(qId + '-explanation');
+            
+            options.forEach(opt => {
+                opt.onclick = null;
+                opt.style.cursor = 'default';
+            });
+            
+            const letter = element.textContent.charAt(0);
+            
+            if (letter === correct) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('wrong');
+                options.forEach(opt => {
+                    if (opt.textContent.charAt(0) === correct) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+            
+            explanation.classList.remove('hide');
+        }
+    </script>
+</body>
+</html>
